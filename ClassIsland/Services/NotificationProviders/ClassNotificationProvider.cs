@@ -202,7 +202,7 @@ public class ClassNotificationProvider : INotificationProvider, IHostedService
         {
             IsClassPreparingNotified = false;
         }
-        NotificationHostService.ShowNotification(new NotificationRequest()
+        var request = new NotificationRequest()
         {
             MaskContent = new ClassNotificationProviderControl("ClassOnNotification")
             {
@@ -210,7 +210,21 @@ public class ClassNotificationProvider : INotificationProvider, IHostedService
             },
             MaskSpeechContent = settingsSource.ClassOnMaskText,
             IsSpeechEnabled = Settings.IsSpeechEnabledOnClassOn
-        });
+        };
+
+        // 每科目上课音效：若当前科目配置了自定义音效，则覆盖本次请求的音效设置
+        var currentSubject = LessonsService.CurrentSubject;
+        if (currentSubject != null && currentSubject != Subject.Empty && currentSubject.OnClassSoundEnabled)
+        {
+            request.RequestNotificationSettings = new NotificationSettings
+            {
+                IsSettingsEnabled = true,
+                IsNotificationSoundEnabled = true,
+                NotificationSoundPath = currentSubject.OnClassSoundPath
+            };
+        }
+
+        NotificationHostService.ShowNotification(request);
     }
 
     private ClassNotificationAttachedSettings? GetAttachedSettings()

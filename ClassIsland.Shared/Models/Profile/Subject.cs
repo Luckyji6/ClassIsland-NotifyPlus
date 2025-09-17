@@ -11,6 +11,8 @@ public class Subject : AttachableSettingsObject
     private string _initial = "";
     private string _teacherName = "";
     private bool _isOutDoor = false;
+    private bool _onClassSoundEnabled = false;
+    private string _onClassSoundPath = "";
 
     /// <summary>
     /// 科目名
@@ -66,6 +68,34 @@ public class Subject : AttachableSettingsObject
         {
             if (value == _isOutDoor) return;
             _isOutDoor = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// 是否为该科目启用自定义上课音效。
+    /// </summary>
+    public bool OnClassSoundEnabled
+    {
+        get => _onClassSoundEnabled;
+        set
+        {
+            if (value == _onClassSoundEnabled) return;
+            _onClassSoundEnabled = value;
+            OnPropertyChanged();
+        }
+    }
+
+    /// <summary>
+    /// 自定义上课音效文件路径。
+    /// </summary>
+    public string OnClassSoundPath
+    {
+        get => _onClassSoundPath;
+        set
+        {
+            if (value == _onClassSoundPath) return;
+            _onClassSoundPath = value;
             OnPropertyChanged();
         }
     }

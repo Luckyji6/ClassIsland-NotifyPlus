@@ -2022,6 +2022,23 @@
                                                      Style="{StaticResource MaterialDesignOutlinedTextBox}"
                                                      materialDesign:HintAssist.Hint="科任老师"
                                                      Text="{Binding TeacherName}"/>
+                                            <!-- 上课音效设置 -->
+                                            <Separator Margin="0 12 0 8"/>
+                                            <controls1:IconText Kind="MusicNoteOutline" Text="上课音效" Margin="0 0 0 8"/>
+                                            <CheckBox Margin="0 4 0 0"
+                                                      Style="{StaticResource MaterialDesignCheckBox}"
+                                                      IsChecked="{Binding OnClassSoundEnabled}"
+                                                      Content="为该科目启用自定义上课音效"/>
+                                            <StackPanel Orientation="Horizontal" Margin="0 6 0 0">
+                                                <TextBox Width="Auto" HorizontalAlignment="Stretch"
+                                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                         materialDesign:HintAssist.Hint="音效文件路径"
+                                                         Text="{Binding OnClassSoundPath}"
+                                                         MinWidth="200"/>
+                                                <controls:FileBrowserButton Margin="6 0 0 0"
+                                                                           Filter="音频文件|*.wav;*.mp3;*.wma;*.aac;*.m4a|所有文件|*.*"
+                                                                           CurrentPath="{Binding OnClassSoundPath, Mode=TwoWay}"/>
+                                            </StackPanel>
                                             <!-- 户外课程 -->
                                             <CheckBox Margin="0 6 0 0"
                                                       Style="{StaticResource MaterialDesignCheckBox}"
